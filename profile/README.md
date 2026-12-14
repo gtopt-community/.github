@@ -40,17 +40,45 @@ across horizons.
 - **Next**: offer-based electricity markets (energy and ancillary
   services, capacity, transmission rights).
 
+### Dynamics: gtopt-dynamics
+
+**[gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics)**
+is the open-source RMS (phasor) time-domain simulator of the ecosystem,
+the role PowerFactory RMS, PSS®E or ANDES play in a study: the dynamic
+simulation runs on **the same network the optimizer plans and
+dispatches**, so there is no second model to keep in sync.  Generator,
+exciter, governor, stabilizer, renewable (WECC) and load models; three
+integrators (BDF, trapezoidal, Chebyshev); under-frequency load shedding
+and other protections; frequency metrics (nadir, RoCoF); validated
+against published results and independent references.
+
+<p align="center">
+  <img src="ieee9_classical_swing.png" width="49%"
+       alt="IEEE 9-bus rotor angles after a cleared fault">
+  <img src="ieee39_ufls_frequency.png" width="49%"
+       alt="IEEE 39-bus frequency after losing 830 MW, with and without load shedding">
+</p>
+
+*Left: the textbook IEEE 9-bus system (Anderson & Fouad, Example 2.6),
+rotor swings after a fault cleared in 83 ms.  Right: the IEEE 39-bus
+system loses an 830 MW unit; without under-frequency load shedding the
+frequency collapses towards 55 Hz, with the scheme of Li et al. (IEEE
+TPWRS 2020) three stages shed 1,006 MW and it recovers.*
+
 ### Repositories
 
-Two repositories are available: **[gtopt](https://github.com/gtopt-community/gtopt)**,
-the optimization core for operating and investing in energy systems, and
+Three repositories are available: **[gtopt](https://github.com/gtopt-community/gtopt)**,
+the optimization core for operating and investing in energy systems,
 **[gtopt-cases](https://github.com/gtopt-community/gtopt-cases)**, real
-power-system cases ready to run with it. More modules are on the way:
+power-system cases ready to run with it, and
+**[gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics)**,
+the time-domain simulator. More modules are on the way:
 
 | Repository | What it is | Status |
 |---|---|---|
 | [gtopt](https://github.com/gtopt-community/gtopt) | Optimization core for the operation and expansion of energy systems: solver, Python tools, browser GUI and web service | Available |
 | [gtopt-cases](https://github.com/gtopt-community/gtopt-cases) | Real power-system cases built from data published by system operators: Australia (NEM week from the AEMO 2026 ISP), Chile (14 daily operation programmes, each scheduling one week, SDDP of 2, 5 and 23 years with the Laja and Maule irrigation agreements, the CEN PET 2027 transmission planning bases), Guatemala (NCP dispatch, PSS®E network, annual SDDP), Ireland (SEM unit-commitment week, fetched and converted on demand), Peru (COES SDDP 2026-2029) and Poland (3,374-bus DC OPF). Inputs only | Available |
+| [gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics) | RMS (phasor) time-domain simulator on the same network as gtopt: machines, controls, renewables, protections and frequency metrics | Available |
 | gtopt-obs-cl | Observatory of the Chilean electricity market: tools to observe, reproduce and analyse the daily dispatch of the SEN | Coming soon |
 | gtopt-bidmark | Bid-based market platform | Coming soon |
 
@@ -110,6 +138,15 @@ SDDP; y predespacho y despacho.
   en JSON y Parquet.
 - **Próximo paso**: mercados con ofertas (energía y servicios
   complementarios, suficiencia, derechos de transmisión).
+
+**Dinámica.** **[gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics)**
+es el simulador RMS en el dominio del tiempo del ecosistema (el rol de
+PowerFactory RMS, PSS®E o ANDES), sobre la misma red que gtopt optimiza:
+máquinas, controles, renovables, protecciones (EDAC por baja frecuencia)
+y métricas de frecuencia (nadir, RoCoF), validado contra resultados
+publicados y referencias independientes.  Las figuras de arriba muestran
+el IEEE 9 barras clásico tras una falla y el IEEE 39 barras perdiendo
+830 MW, con y sin desconexión automática de carga (EDAC).
 
 **Repositorios.** Ya están disponibles
 **[gtopt](https://github.com/gtopt-community/gtopt)**, el núcleo de
