@@ -67,23 +67,22 @@ TPWRS 2020) three stages shed 1,006 MW and it recovers.*
 
 ### Repositories
 
-Three repositories are available: **[gtopt](https://github.com/gtopt-community/gtopt)**,
-the optimization core for operating and investing in energy systems,
-**[gtopt-cases](https://github.com/gtopt-community/gtopt-cases)**, real
+**[gtopt](https://github.com/gtopt-community/gtopt)** is the optimization core,
+**[gtopt-cases](https://github.com/gtopt-community/gtopt-cases)** has real
 power-system cases ready to run with it, and
-**[gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics)**,
-the time-domain simulator. More modules are on the way:
+**[gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics)**
+is the time-domain simulator.  Two numerical libraries support them:
+**[gtopt-lu](https://github.com/gtopt-community/gtopt-lu)**, sparse LU, and
+**[HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse)**, the HiGHS
+fork that gtopt releases ship.
 
-| Repository | What it is | Status |
-|---|---|---|
-| [gtopt](https://github.com/gtopt-community/gtopt) | Optimization core for the operation and expansion of energy systems: solver, Python tools, browser GUI and web service | Available |
-| [gtopt-cases](https://github.com/gtopt-community/gtopt-cases) | Real power-system cases built from data published by system operators: Australia (NEM week from the AEMO 2026 ISP), Chile (14 daily operation programmes, each scheduling one week, SDDP of 2, 5 and 23 years with the Laja and Maule irrigation agreements, the CEN PET 2027 transmission planning bases), Guatemala (NCP dispatch, PSS®E network, annual SDDP), Ireland (SEM unit-commitment week, fetched and converted on demand), Peru (COES SDDP 2026-2029) and Poland (3,374-bus DC OPF). Inputs only | Available |
-| [gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics) | RMS (phasor) time-domain simulator on the same network as gtopt: machines, controls, renewables, protections and frequency metrics | Available |
-| gtopt-obs-cl | Observatory of the Chilean electricity market: tools to observe, reproduce and analyse the daily dispatch of the SEN | Coming soon |
-| gtopt-bidmark | Bid-based market platform | Coming soon |
-
-These modules, and others developed together with the user community,
-will be published in this organization.
+| Repository | What it is |
+|---|---|
+| [gtopt](https://github.com/gtopt-community/gtopt) | Optimization core for the operation and expansion of energy systems: solver, Python tools, browser GUI and web service |
+| [gtopt-cases](https://github.com/gtopt-community/gtopt-cases) | Real power-system cases built from data published by system operators: Australia (NEM week from the AEMO 2026 ISP), Chile (14 daily operation programmes, each scheduling one week, SDDP of 2, 5 and 23 years with the Laja and Maule irrigation agreements, the CEN PET 2027 transmission planning bases), Guatemala (NCP dispatch, PSS®E network, annual SDDP), Ireland (SEM unit-commitment week, fetched and converted on demand), Peru (COES SDDP 2026-2029) and Poland (3,374-bus DC OPF). Inputs only |
+| [gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics) | RMS (phasor) time-domain simulator on the same network as gtopt: machines, controls, renewables, protections and frequency metrics |
+| [gtopt-lu](https://github.com/gtopt-community/gtopt-lu) | Sparse LU and Cholesky factorization library in C++26 (MIT or Apache-2.0): the numerical core of gtopt's sparse linear algebra (AC power flow, PTDF / LODF), usable on its own |
+| [HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse) | Fork of the [HiGHS](https://highs.dev) LP/MIP solver (MIT), based on 1.16.1, with patches for fast warm re-solves in SDDP and for large LPs |
 
 ### Get started
 
@@ -148,7 +147,7 @@ publicados y referencias independientes.  Las figuras de arriba muestran
 el IEEE 9 barras clásico tras una falla y el IEEE 39 barras perdiendo
 830 MW, con y sin desconexión automática de carga (EDAC).
 
-**Repositorios.** Ya están disponibles
+**Repositorios.** Están disponibles
 **[gtopt](https://github.com/gtopt-community/gtopt)**, el núcleo de
 optimización de la operación e inversión de sistemas energéticos, y
 **[gtopt-cases](https://github.com/gtopt-community/gtopt-cases)**, casos
@@ -158,15 +157,18 @@ con los convenios de riego del Laja y del Maule, y las bases PLP de la
 planificación de la transmisión PET 2027 del CEN), Guatemala (despacho NCP,
 red PSS®E y SDDP anuales del AMM), Irlanda (una semana de unit commitment
 del SEM, que se descarga y convierte en tu máquina), Perú (SDDP del COES
-2026-2029) y Polonia (OPF DC de 3.374 barras). Pronto vienen:
+2026-2029) y Polonia (OPF DC de 3.374 barras).
 
-- **gtopt-obs-cl**: el observatorio del mercado eléctrico chileno, con
-  herramientas para observar, reproducir y analizar el despacho diario
-  del SEN.
-- **gtopt-bidmark**: plataforma de mercado de ofertas.
+Dos bibliotecas numéricas los apoyan:
 
-Estos módulos, y otros que se desarrollen con la comunidad de usuarios,
-se incorporarán en esta organización.
+- **[gtopt-lu](https://github.com/gtopt-community/gtopt-lu)**: factorización
+  LU y Cholesky de matrices dispersas en C++26 (MIT o Apache-2.0), el
+  núcleo del álgebra lineal dispersa de gtopt; también se puede usar por
+  separado.
+- **[HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse)**: variante de
+  [HiGHS](https://highs.dev) 1.16.1 (MIT) que incluyen las versiones de
+  gtopt, con mejoras para resolver de nuevo más rápido en SDDP y para LP
+  grandes.
 
 **White paper.** La referencia del proyecto es
 [*GTOpt: Open-Source Energy-System Optimization, Consistent from Minutes
