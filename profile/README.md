@@ -71,10 +71,12 @@ TPWRS 2020) three stages shed 1,006 MW and it recovers.*
 **[gtopt-cases](https://github.com/gtopt-community/gtopt-cases)** has real
 power-system cases ready to run with it, and
 **[gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics)**
-is the time-domain simulator.  Two numerical libraries support them:
-**[gtopt-lu](https://github.com/gtopt-community/gtopt-lu)**, sparse LU, and
+is the time-domain simulator.  Three numerical projects support them:
+**[gtopt-lu](https://github.com/gtopt-community/gtopt-lu)**, sparse LU,
 **[HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse)**, the HiGHS
-fork that gtopt releases ship.
+fork that gtopt releases ship, and
+**[cuOpt-plx](https://github.com/gtopt-community/cuOpt-plx)**, an
+independent fork of NVIDIA cuOpt for GPUs.
 
 | Repository | What it is |
 |---|---|
@@ -83,6 +85,7 @@ fork that gtopt releases ship.
 | [gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics) | RMS (phasor) time-domain simulator on the same network as gtopt: machines, controls, renewables, protections and frequency metrics |
 | [gtopt-lu](https://github.com/gtopt-community/gtopt-lu) | Sparse LU and Cholesky factorization library in C++26 (MIT or Apache-2.0): the numerical core of gtopt's sparse linear algebra (AC power flow, PTDF / LODF), usable on its own |
 | [HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse) | Fork of the [HiGHS](https://highs.dev) LP/MIP solver (MIT), based on 1.16.1, with patches for fast warm re-solves in SDDP and for large LPs |
+| [cuOpt-plx](https://github.com/gtopt-community/cuOpt-plx) | Independent fork of [NVIDIA cuOpt](https://github.com/NVIDIA/cuopt) 26.10.01 (Apache-2.0; not an NVIDIA product), with corrections for large LPs and unit commitment on a GPU |
 
 ### Get started
 
@@ -159,7 +162,7 @@ red PSS®E y SDDP anuales del AMM), Irlanda (una semana de unit commitment
 del SEM, que se descarga y convierte en tu máquina), Perú (SDDP del COES
 2026-2029) y Polonia (OPF DC de 3.374 barras).
 
-Dos bibliotecas numéricas los apoyan:
+Tres proyectos numéricos los apoyan:
 
 - **[gtopt-lu](https://github.com/gtopt-community/gtopt-lu)**: factorización
   LU y Cholesky de matrices dispersas en C++26 (MIT o Apache-2.0), el
@@ -169,6 +172,10 @@ Dos bibliotecas numéricas los apoyan:
   [HiGHS](https://highs.dev) 1.16.1 (MIT) que incluyen las versiones de
   gtopt, con mejoras para resolver de nuevo más rápido en SDDP y para LP
   grandes.
+- **[cuOpt-plx](https://github.com/gtopt-community/cuOpt-plx)**: variante
+  independiente de [NVIDIA cuOpt](https://github.com/NVIDIA/cuopt) 26.10.01
+  (Apache-2.0; no es un producto de NVIDIA), con correcciones para LP
+  grandes y predespacho en GPU.
 
 **White paper.** La referencia del proyecto es
 [*GTOpt: Open-Source Energy-System Optimization, Consistent from Minutes
