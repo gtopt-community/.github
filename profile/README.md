@@ -72,7 +72,7 @@ TPWRS 2020) three stages shed 1,006 MW and it recovers.*
 power-system cases ready to run with it, and
 **[gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics)**
 is the time-domain simulator.  Three numerical projects support them:
-**[gtopt-lu](https://github.com/gtopt-community/gtopt-lu)**, sparse LU,
+**[gtlu](https://github.com/gtopt-community/gtlu)**, sparse LU,
 **[HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse)**, the HiGHS
 fork that gtopt releases ship, and
 **[cuOpt-plx](https://github.com/gtopt-community/cuOpt-plx)**, an
@@ -83,8 +83,8 @@ independent fork of NVIDIA cuOpt for GPUs.
 | [gtopt](https://github.com/gtopt-community/gtopt) | Optimization core for the operation and expansion of energy systems: solver, Python tools, browser GUI and web service |
 | [gtopt-cases](https://github.com/gtopt-community/gtopt-cases) | Real power-system cases built from data published by system operators: Australia (NEM week from the AEMO 2026 ISP), Chile (14 daily operation programmes, each scheduling one week, SDDP of 2, 5 and 23 years with the Laja and Maule irrigation agreements, the CEN PET 2027 transmission planning bases), Guatemala (NCP dispatch, PSS®E network, annual SDDP), Ireland (SEM unit-commitment week, fetched and converted on demand), Peru (COES SDDP 2026-2029) and Poland (3,374-bus DC OPF). Inputs only |
 | [gtopt-dynamics](https://github.com/gtopt-community/gtopt-dynamics) | RMS (phasor) time-domain simulator on the same network as gtopt: machines, controls, renewables, protections and frequency metrics |
-| [gtopt-lu](https://github.com/gtopt-community/gtopt-lu) | Sparse LU and Cholesky factorization library in C++26 (MIT or Apache-2.0): the numerical core of gtopt's sparse linear algebra (AC power flow, PTDF / LODF), usable on its own |
-| [HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse) | Fork of the [HiGHS](https://highs.dev) LP/MIP solver (MIT), based on 1.16.1, with patches for fast warm re-solves in SDDP and for large LPs |
+| [gtlu](https://github.com/gtopt-community/gtlu) | Generation and Transmission LU: sparse LU and Cholesky library in C++26 (MIT or Apache-2.0), optimised for the matrices of electric generation and transmission models but not limited to them. Its licence is separate from gtopt's, so other projects can include it, as HiGHS-dse and cuOpt-plx do |
+| [HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse) | Fork of the [HiGHS](https://github.com/ERGO-Code/HiGHS) LP/MIP solver (MIT), based on [1.16.1](https://github.com/ERGO-Code/HiGHS/releases/tag/v1.16.1), with patches for fast warm re-solves in SDDP and for large LPs |
 | [cuOpt-plx](https://github.com/gtopt-community/cuOpt-plx) | Independent fork of [NVIDIA cuOpt](https://github.com/NVIDIA/cuopt) 26.10.01 (Apache-2.0; not an NVIDIA product), with corrections for large LPs and unit commitment on a GPU |
 
 ### Get started
@@ -164,14 +164,17 @@ del SEM, que se descarga y convierte en tu máquina), Perú (SDDP del COES
 
 Tres proyectos numéricos los apoyan:
 
-- **[gtopt-lu](https://github.com/gtopt-community/gtopt-lu)**: factorización
-  LU y Cholesky de matrices dispersas en C++26 (MIT o Apache-2.0), el
-  núcleo del álgebra lineal dispersa de gtopt; también se puede usar por
-  separado.
+- **[gtlu](https://github.com/gtopt-community/gtlu)** (Generation and
+  Transmission LU): factorización LU y Cholesky de matrices dispersas en
+  C++26 (MIT o Apache-2.0), optimizada para las matrices de los modelos de
+  generación y transmisión eléctrica, pero no limitada a ellas.  Su
+  licencia es distinta de la de gtopt para que otros proyectos puedan
+  incluirla, como hacen HiGHS-dse y cuOpt-plx.
 - **[HiGHS-dse](https://github.com/gtopt-community/HiGHS-dse)**: variante de
-  [HiGHS](https://highs.dev) 1.16.1 (MIT) que incluyen las versiones de
-  gtopt, con mejoras para resolver de nuevo más rápido en SDDP y para LP
-  grandes.
+  [HiGHS](https://github.com/ERGO-Code/HiGHS)
+  [1.16.1](https://github.com/ERGO-Code/HiGHS/releases/tag/v1.16.1) (MIT)
+  que incluyen las versiones de gtopt, con mejoras para resolver de nuevo
+  más rápido en SDDP y para LP grandes.
 - **[cuOpt-plx](https://github.com/gtopt-community/cuOpt-plx)**: variante
   independiente de [NVIDIA cuOpt](https://github.com/NVIDIA/cuopt) 26.10.01
   (Apache-2.0; no es un producto de NVIDIA), con correcciones para LP
